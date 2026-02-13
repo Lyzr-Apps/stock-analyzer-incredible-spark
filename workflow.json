@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Scheduled/Manual Trigger",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "stock_analysis_agent",
+      "type": "Agent",
+      "label": "Stock Analysis Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "scheduler_node",
+      "type": "Scheduler",
+      "label": "Scheduled: Daily at 7:00 AM EST",
+      "nodeCategory": "text"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Email Report Delivered",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "stock_analysis_agent"
+    },
+    {
+      "source": "stock_analysis_agent",
+      "target": "output_node"
+    },
+    {
+      "source": "scheduler_node",
+      "target": "stock_analysis_agent"
+    }
+  ]
+}

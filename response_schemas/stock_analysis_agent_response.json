@@ -1,0 +1,56 @@
+{
+  "agent_name": "Stock Analysis Agent",
+  "agent_id": "698ed3e2ac05507136da6d92",
+  "description": "Fetches real-time stock data, performs technical/fundamental analysis on portfolio holdings, generates comprehensive morning briefing report, and delivers via email",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "portfolio_summary": {
+        "total_value": "string",
+        "daily_change_percent": "number",
+        "analysis_timestamp": "string"
+      },
+      "stock_analyses": [
+        {
+          "ticker": "string",
+          "current_price": "number",
+          "change_percent": "number",
+          "technical_signals": "string",
+          "news_summary": "string",
+          "recommendation": "string"
+        }
+      ],
+      "email_status": {
+        "sent": "boolean",
+        "recipient": "string",
+        "timestamp": "string"
+      }
+    }
+  },
+  "example_response": {
+    "result": {
+      "portfolio_summary": {
+        "total_value": "sample",
+        "daily_change_percent": 0,
+        "analysis_timestamp": "ISO 8601 timestamp of analysis"
+      },
+      "stock_analyses": [
+        {
+          "ticker": "Stock ticker symbol",
+          "current_price": 0,
+          "change_percent": 0,
+          "technical_signals": "Technical analysis summary (RSI, MACD, moving averages)",
+          "news_summary": "Recent news headlines and sentiment",
+          "recommendation": "Investment recommendation with reasoning"
+        }
+      ],
+      "email_status": {
+        "sent": false,
+        "recipient": "Email recipient address",
+        "timestamp": "ISO 8601 timestamp of email send"
+      }
+    }
+  }
+}
